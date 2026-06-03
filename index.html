@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>똑슈니 🐱</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #fff; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 24px 20px; }
+    .logo-area { text-align: center; margin-bottom: 16px; }
+    .logo-text { font-size: 36px; font-weight: 900; color: #e8335a; letter-spacing: 2px; display: inline-flex; align-items: center; gap: 8px; }
+    .search-wrap { display: flex; max-width: 480px; margin: 0 auto 32px; border: 2px solid #e8335a; border-radius: 24px; overflow: hidden; background: #fff; }
+    .search-wrap input { flex: 1; padding: 9px 16px; border: none; outline: none; font-size: 14px; background: #fff; color: #333; }
+    .search-wrap input::placeholder { color: #aaa; }
+    .search-wrap button { padding: 9px 16px; background: #e8335a; border: none; cursor: pointer; color: white; font-size: 15px; }
+    .result-box { display: none; background: #fff5f7; border: 1.5px solid #e8335a; border-radius: 8px; padding: 14px 16px; margin-bottom: 20px; }
+    .result-box h3 { font-size: 14px; color: #e8335a; margin-bottom: 10px; }
+    .result-item { padding: 8px 10px; margin-bottom: 6px; background: white; border: 1px solid #eee; border-radius: 4px; font-size: 13px; color: #333; }
+    .result-item .item-title { font-weight: bold; margin-bottom: 4px; }
+    .result-item .item-sites a { display: inline-block; margin-right: 6px; margin-top: 4px; padding: 3px 10px; background: #e8335a; color: white; border-radius: 20px; font-size: 11px; text-decoration: none; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 580px; margin: 0 auto; }
+    .card { border: 1.5px solid #ddd; border-radius: 10px; overflow: hidden; background: white; }
+    .card-top { padding: 16px 12px 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; border-bottom: 1px solid #eee; }
+    .logo-box { width: 72px; height: 72px; border-radius: 14px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #f5f5f5; }
+    .logo-box img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
+    .card-sitename { font-size: 13px; font-weight: bold; color: #333; }
+    .users { font-size: 12px; color: #e8335a; display: flex; align-items: center; gap: 4px; }
+    .dot { width: 7px; height: 7px; background: #3B6D11; border-radius: 50%; display: inline-block; animation: blink 1.2s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+    .card-bottom { padding: 10px 12px; }
+    .schedule-title { font-size: 11px; color: #aaa; margin-bottom: 5px; }
+    .schedule-item { font-size: 11px; color: #555; margin-bottom: 3px; display: flex; gap: 5px; }
+    .schedule-date { color: #e8335a; font-weight: bold; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo-area">
+    <div class="logo-text">똑슈니 🐱</div>
+  </div>
+  <div class="search-wrap">
+    <input type="text" id="searchInput" placeholder="공연명 검색..." />
+    <button onclick="doSearch()">🔍</button>
+  </div>
+  <div class="result-box" id="resultBox">
+    <h3 id="resultTitle"></h3>
+    <div id="resultLinks"></div>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-top">
+        <div class="logo-box">
+          <img src="https://img.interpark.com/common/img/common/logo_interpark.png" alt="인터파크"
+            onerror="this.style.display='none'; this.parentNode.innerHTML='<span style=\'font-size:12px;font-weight:900;color:#e65100;\'>인터파크</span>'"/>
+        </div>
+        <div class="card-sitename">인터파크</div>
+        <div class="users"><span class="dot"></span> <span id="u1">12,847</span>명 접속중</div>
+      </div>
+      <div class="card-bottom">
+        <div class="schedule-title">티켓팅 일정</div>
+        <div class="schedule-item"><span class="schedule-date">06.07</span> 주이와철도공원팬미팅</div>
+        <div class="schedule-item"><span class="schedule-date">06.14</span> 우동이뱃살만지기</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <div class="logo-box">
+          <img src="https://image.yes24.com/momo/TopGNB/logo_yes24.gif" alt="YES24"
+            onerror="this.style.display='none'; this.parentNode.innerHTML='<span style=\'font-size:12px;font-weight:900;color:#c2185b;\'>YES24</span>'"/>
+        </div>
+        <div class="card-sitename">YES24</div>
+        <div class="users"><span class="dot"></span> <span id="u2">9,233</span>명 접속중</div>
+      </div>
+      <div class="card-bottom">
+        <div class="schedule-title">티켓팅 일정</div>
+        <div class="schedule-item"><span class="schedule-date">06.08</span> sumika 14차 내한</div>
+        <div class="schedule-item"><span class="schedule-date">06.27</span> 주이냥냥팬미팅</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <div class="logo-box">
+          <img src="https://ticket.melon.com/common/img/common/logo_melon.png" alt="멜론티켓"
+            onerror="this.style.display='none'; this.parentNode.innerHTML='<span style=\'font-size:12px;font-weight:900;color:#2e7d32;\'>멜론티켓</span>'"/>
+        </div>
+        <div class="card-sitename">멜론티켓</div>
+        <div class="users"><span class="dot"></span> <span id="u3">7,541</span>명 접속중</div>
+      </div>
+      <div class="card-bottom">
+        <div class="schedule-title">티켓팅 일정</div>
+        <div class="schedule-item"><span class="schedule-date">06.27</span> 주이냥냥팬미팅</div>
+        <div class="schedule-item"><span class="schedule-date">06.30</span> 장기하와 게릴라데이트</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var searchData = [
+  { title: "주이냥냥 팬미팅 2026", keywords: ["주이냥냥", "주이", "냥냥", "팬미팅"], sites: [
+    { name: "YES24", url: "https://ticket.yes24.com" },
+    { name: "멜론티켓", url: "https://ticket.melon.com" }
+  ]},
+  { title: "주이와철도공원 팬미팅", keywords: ["주이와철도공원", "주이", "철도공원"], sites: [
+    { name: "인터파크", url: "https://tickets.interpark.com" }
+  ]},
+  { title: "우동이뱃살만지기", keywords: ["우동이", "뱃살", "우동"], sites: [
+    { name: "인터파크", url: "https://tickets.interpark.com" }
+  ]},
+  { title: "sumika 14차 내한공연", keywords: ["sumika", "수미카", "내한"], sites: [
+    { name: "YES24", url: "https://ticket.yes24.com" }
+  ]},
+  { title: "장기하와 게릴라데이트", keywords: ["장기하", "게릴라데이트", "게릴라"], sites: [
+    { name: "멜론티켓", url: "https://ticket.melon.com" }
+  ]}
+];
+
+function doSearch() {
+  var q = document.getElementById("searchInput").value.trim().toLowerCase();
+  var box = document.getElementById("resultBox");
+  var title = document.getElementById("resultTitle");
+  var links = document.getElementById("resultLinks");
+  if (!q) { box.style.display = "none"; return; }
+  var results = [];
+  for (var i = 0; i < searchData.length; i++) {
+    var item = searchData[i];
+    if (item.title.toLowerCase().indexOf(q) !== -1) { results.push(item); continue; }
+    for (var j = 0; j < item.keywords.length; j++) {
+      if (item.keywords[j].toLowerCase().indexOf(q) !== -1) { results.push(item); break; }
+    }
+  }
+  if (results.length > 0) {
+    title.textContent = '"' + q + '" 검색 결과 ' + results.length + '건';
+    links.innerHTML = "";
+    for (var i = 0; i < results.length; i++) {
+      var r = results[i];
+      var div = document.createElement("div");
+      div.className = "result-item";
+      var sitesHtml = "";
+      for (var k = 0; k < r.sites.length; k++) {
+        sitesHtml += "<a href='" + r.sites[k].url + "' target='_blank'>" + r.sites[k].name + " 예매</a>";
+      }
+      div.innerHTML = "<div class='item-title'>🎫 " + r.title + "</div><div class='item-sites'>" + sitesHtml + "</div>";
+      links.appendChild(div);
+    }
+  } else {
+    title.textContent = "검색 결과 없음";
+    links.innerHTML = "<p style='font-size:13px;color:#999;'>해당 공연을 찾을 수 없습니다.</p>";
+  }
+  box.style.display = "block";
+}
+
+document.getElementById("searchInput").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") doSearch();
+});
+
+var bases = [12847, 9233, 7541];
+var ids = ["u1","u2","u3"];
+setInterval(function() {
+  for (var i = 0; i < ids.length; i++) {
+    bases[i] = Math.max(1000, bases[i] + Math.floor(Math.random()*200) - 100);
+    document.getElementById(ids[i]).textContent = bases[i].toLocaleString();
+  }
+}, 2000);
+</script>
+</body>
+</html>
